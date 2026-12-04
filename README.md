@@ -22,7 +22,7 @@ jobs:
       - uses: phel-lang/setup-phel-action@v1
         with:
           phel-version: '*'   # optional, default '*'
-          php-version: '8.5'  # optional, default '8.5'
+          php-version: '8.6'  # optional, default '8.6'
 
       - run: phel test
 ```
@@ -84,7 +84,7 @@ Speeds up CI by reusing Composer's download cache between runs:
 | Name | Default | Description |
 |------|---------|-------------|
 | `phel-version` | `*` | Phel version constraint passed to `composer require` |
-| `php-version` | `8.5` | PHP version to install (Phel requires >= 8.5) |
+| `php-version` | `8.6` | PHP version to install (Phel 1.0 requires >= 8.6) |
 | `tools` | `composer:v2` | Extra tools passed to `shivammathur/setup-php` |
 
 ## What it does
@@ -97,14 +97,14 @@ Speeds up CI by reusing Composer's download cache between runs:
 ## Troubleshooting
 
 - **`phel: command not found`**: Composer global bin dir not on `$PATH`. Action adds it automatically; if running steps in a custom shell or container, ensure `$GITHUB_PATH` is honoured.
-- **`Your requirements could not be resolved... requires php >=8.5`**: bump `php-version` input to `8.5` or higher.
+- **`Your requirements could not be resolved... requires php >=8.6`**: bump `php-version` input to `8.6` or higher.
 - **`Could not authenticate against github.com`**: Composer hit GitHub rate limit. Set `COMPOSER_AUTH` env or pass a `GITHUB_TOKEN`:
   ```yaml
   - uses: phel-lang/setup-phel-action@v1
     env:
       COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
   ```
-- **Version mismatch**: pin `phel-version` (e.g. `^0.54`) instead of `*` for reproducible builds.
+- **Version mismatch**: pin `phel-version` (e.g. `^1.0`) instead of `*` for reproducible builds.
 
 ## License
 
